@@ -1,0 +1,151 @@
+{
+  "monster": [
+    {
+      "name": "Feral Hound",
+      "source": "HB",
+      "size": [
+        "S"
+      ],
+      "type": "beast",
+      "alignment": [
+        "U"
+      ],
+      "ac": 14,
+      "hp": {
+        "average": 11,
+        "formula": "2d8+2"
+      },
+      "speed": {
+        "walk": 40
+      },
+      "str": 13,
+      "dex": 15,
+      "con": 12,
+      "int": 3,
+      "wis": 12,
+      "cha": 6,
+      "skill": {
+        "Perception": "+3",
+        "Stealth": "+4"
+      },
+      "passive": 13,
+      "cr": "1/4",
+      "trait": [
+        {
+          "name": "Keen Hearing and Smell",
+          "entries": [
+            "The hound has advantage on Wisdom ({@skill Perception}) checks that rely on hearing or smell."
+          ]
+        },
+        {
+          "name": "Pack Tactics",
+          "entries": [
+            "The hound has advantage on attack rolls against a creature if at least one of the hound's allies is within 5 feet of the creature and the ally isn't {@condition incapacitated}."
+          ]
+        }
+      ],
+      "action": [
+        {
+          "name": "Bite",
+          "entries": [
+            "{@atk m} {@hit +4}, reach 5 ft. {@h}7 ({@damage 2d4+2}) Piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked {@condition prone}."
+          ]
+        }
+      ],
+      "hasFluff": true,
+      "immune": [],
+      "save": {
+        "str": "+0"
+      },
+      "spellcasting": [],
+      "languages": "Common"
+    },
+    {
+      "name": "Thrall Dog",
+      "source": "HB",
+      "size": [
+        "M"
+      ],
+      "type": "beast",
+      "alignment": [
+        "U"
+      ],
+      "ac": [
+        {
+          "ac": 13,
+          "from": [
+            "natural armor"
+          ]
+        }
+      ],
+      "hp": {
+        "average": 52,
+        "formula": "8d8+16"
+      },
+      "speed": {
+        "walk": 40
+      },
+      "str": 16,
+      "dex": 14,
+      "con": 14,
+      "int": 3,
+      "wis": 8,
+      "cha": 6,
+      "save": {
+        "con": "+4"
+      },
+      "skill": {
+        "Perception": "+1",
+        "Stealth": "+4"
+      },
+      "passive": 11,
+      "cr": "3",
+      "conditionImmune": [
+        "charmed",
+        "frightened"
+      ],
+      "trait": [
+        {
+          "name": "Thrall Form",
+          "entries": [
+            "This stat block represents the dog while in its Thrall Form. Its owner can command it to transform as a {@action Bonus Action} on their turn. While transformed, the dog becomes a feral, salivating abomination driven by its controller's will, with black veins spreading beneath its skin and an unnaturally wide jaw slicked with froth."
+          ]
+        },
+        {
+          "name": "Thrall Frenzy",
+          "entries": [
+            "At the start of each of its turns, the thrall dog can choose to enter a Frenzy. Until the start of its next turn, it has advantage on all melee attack rolls it makes, but attack rolls against it also have advantage for the same duration."
+          ]
+        },
+        {
+          "name": "Undying Thrall",
+          "entries": [
+            "When the thrall dog is reduced to 0 hit points, the corruption releases its hold. The dog immediately reverts to its {@creature Feral Hound|HB} form and falls {@condition unconscious} rather than dying. In this form it is treated as a normal beast and can be stabilized or healed as usual."
+          ]
+        }
+      ],
+      "action": [
+        {
+          "name": "Multiattack",
+          "entries": [
+            "The thrall dog makes two Bite attacks."
+          ]
+        },
+        {
+          "name": "Bite",
+          "entries": [
+            "{@atk m} {@hit +5}, reach 5 ft. {@h}10 ({@damage 2d6+3}) Piercing damage plus 3 ({@damage 1d6}) Psychic damage. If the target is a creature, it must succeed on a DC 12 Strength saving throw or be knocked {@condition prone}."
+          ]
+        },
+        {
+          "name": "Thrall Shriek {@recharge 5}",
+          "entries": [
+            "The thrall dog releases a psychic shriek audible only to those its owner designates. Each such creature within 30 feet of the thrall dog must make a DC 12 Constitution saving throw, taking 7 ({@damage 2d6}) Psychic damage on a failed save, or half as much on a successful one.",
+            "Additionally, if a designated creature is an Infisert (an Infected creature), it must succeed on a separate DC 12 Constitution saving throw or be converted into a Thrall, as determined by the DM."
+          ]
+        }
+      ],
+      "hasFluff": true
+    }
+  ]
+}

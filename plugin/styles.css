@@ -1,0 +1,697 @@
+/* D&D Bestiary Creator Plugin Styles */
+
+/* ── List View ── */
+.dnd-bestiary-list-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dnd-bestiary-list-view .bestiary-list-header {
+  padding: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dnd-bestiary-list-view .bestiary-list-filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dnd-bestiary-list-view .bestiary-list-filters select {
+  flex: 1;
+  min-width: 80px;
+  font-size: 12px;
+}
+
+.dnd-bestiary-list-view .bestiary-list-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.dnd-bestiary-list-view .bestiary-list-actions button {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px;
+}
+
+.dnd-bestiary-list-view .bestiary-list-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.dnd-bestiary-list-view .bestiary-source-group {
+  margin-bottom: 8px;
+}
+
+.dnd-bestiary-list-view .bestiary-source-header {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 4px 12px;
+}
+
+.dnd-bestiary-list-view .bestiary-monster-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 1px 4px;
+  gap: 6px;
+}
+
+.dnd-bestiary-list-view .bestiary-monster-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.dnd-bestiary-list-view .bestiary-monster-row.is-active {
+  background: var(--background-modifier-active-hover);
+}
+
+.dnd-bestiary-list-view .bestiary-monster-name {
+  flex: 1;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dnd-bestiary-list-view .bestiary-monster-cr {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+.dnd-bestiary-list-view .bestiary-monster-type {
+  font-size: 11px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* ── Monster Editor View ── */
+.dnd-bestiary-editor-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dnd-bestiary-editor-view .bestiary-editor-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.dnd-bestiary-editor-view .bestiary-editor-topbar .monster-name-display {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dnd-bestiary-editor-view .bestiary-editor-topbar .monster-source-display {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dnd-bestiary-editor-view .bestiary-mode-toggle {
+  display: flex;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dnd-bestiary-editor-view .bestiary-mode-toggle button {
+  padding: 3px 10px;
+  font-size: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.dnd-bestiary-editor-view .bestiary-mode-toggle button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.dnd-bestiary-editor-view .bestiary-editor-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.dnd-bestiary-editor-view .bestiary-tab-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.dnd-bestiary-editor-view .bestiary-tab-btn:hover {
+  color: var(--text-normal);
+}
+
+.dnd-bestiary-editor-view .bestiary-tab-btn.is-active {
+  color: var(--text-normal);
+  border-bottom-color: var(--interactive-accent);
+}
+
+.dnd-bestiary-editor-view .bestiary-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ── Form fields ── */
+.bestiary-field {
+  margin-bottom: 12px;
+}
+
+.bestiary-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bestiary-field input[type="text"],
+.bestiary-field input[type="number"],
+.bestiary-field select,
+.bestiary-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bestiary-field .field-view {
+  font-size: 14px;
+  color: var(--text-normal);
+  padding: 4px 0;
+  min-height: 24px;
+}
+
+.bestiary-field.has-error input,
+.bestiary-field.has-error select,
+.bestiary-field.has-error textarea {
+  border-color: var(--color-red);
+}
+
+.bestiary-field .field-error {
+  font-size: 11px;
+  color: var(--color-red);
+  margin-top: 2px;
+}
+
+/* ── Chip list ── */
+.bestiary-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  min-height: 32px;
+  background: var(--background-primary);
+}
+
+.bestiary-chip-list.is-readonly {
+  border-color: transparent;
+  padding: 0;
+  background: transparent;
+}
+
+.bestiary-chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.bestiary-chip .chip-remove {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.bestiary-chip-input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 12px !important;
+  min-width: 80px;
+  flex: 1;
+  padding: 2px 4px !important;
+}
+
+/* ── Entry list editor ── */
+.bestiary-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bestiary-entry-block {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bestiary-entry-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.bestiary-entry-block-header input {
+  flex: 1;
+  font-weight: 600;
+  border: none !important;
+  background: transparent !important;
+  outline: none;
+}
+
+.bestiary-entry-block-body {
+  padding: 8px;
+}
+
+.bestiary-entry-block-body textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  resize: vertical;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+}
+
+.bestiary-entry-move-btn,
+.bestiary-entry-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 5px;
+  color: var(--text-muted);
+  border-radius: 3px;
+}
+
+.bestiary-entry-move-btn:hover,
+.bestiary-entry-delete-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.bestiary-entry-delete-btn:hover {
+  color: var(--color-red);
+}
+
+.bestiary-add-btn {
+  width: 100%;
+  padding: 6px;
+  background: var(--background-secondary);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.bestiary-add-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ── Tag toolbar ── */
+.bestiary-tag-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 4px;
+  padding: 6px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+.bestiary-tag-toolbar button {
+  font-size: 11px;
+  padding: 2px 7px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+}
+
+.bestiary-tag-toolbar button:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.bestiary-tag-toolbar + textarea {
+  border-radius: 0 0 4px 4px !important;
+}
+
+/* ── Condition list ── */
+.bestiary-condition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bestiary-condition-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bestiary-condition-row select {
+  flex: 1;
+}
+
+/* ── Stats grid ── */
+.bestiary-ability-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bestiary-ability-cell {
+  text-align: center;
+}
+
+.bestiary-ability-cell label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.bestiary-ability-cell input {
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.bestiary-ability-cell .ability-mod {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Two/three column layouts ── */
+.bestiary-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bestiary-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── Section headers ── */
+.bestiary-section-header {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  margin-top: 20px;
+}
+
+.bestiary-section-header:first-child {
+  margin-top: 0;
+}
+
+/* Section header row with an inline action button (add/remove) */
+.bestiary-section-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  margin-top: 20px;
+}
+
+.bestiary-section-action-row:first-child {
+  margin-top: 0;
+}
+
+/* When used inside the action row, the header span loses its own border/margin */
+.bestiary-section-header-inline {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 0;
+}
+
+/* ── Raw JSON tab ── */
+.bestiary-raw-json-tab pre {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre;
+  background: var(--background-secondary);
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.bestiary-raw-json-tab .copy-btn {
+  margin-bottom: 8px;
+}
+
+/* ── Image list ── */
+.bestiary-image-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bestiary-image-item {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.bestiary-image-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* ── Spellcasting ── */
+.bestiary-spellcasting-block {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.bestiary-spellcasting-block-header {
+  background: var(--background-secondary);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bestiary-spellcasting-block-header input {
+  flex: 1;
+  font-weight: 600;
+  border: none !important;
+  background: transparent !important;
+}
+
+.bestiary-spellcasting-block-body {
+  padding: 12px;
+}
+
+.bestiary-spell-level-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bestiary-spell-level-label {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 50px;
+  padding-top: 6px;
+  color: var(--text-muted);
+}
+
+/* ── Modal styles ── */
+.bestiary-modal .modal-content {
+  padding: 16px;
+}
+
+.bestiary-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  min-height: 200px;
+}
+
+.bestiary-modal .modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+
+/* ── Attack builder ── */
+.bestiary-attack-builder .damage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bestiary-attack-builder .damage-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bestiary-attack-builder .damage-row input {
+  flex: 1;
+}
+
+.bestiary-attack-builder .preview-box {
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Entries tree editor ── */
+.bestiary-entries-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bestiary-entry-node {
+  border-left: 2px solid var(--background-modifier-border);
+  padding-left: 10px;
+  margin-left: 4px;
+}
+
+.bestiary-entry-node-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.bestiary-entry-node-header select {
+  font-size: 12px;
+}
+
+/* ── Rendered entry tags ── */
+.bestiary-entry-rendered {
+  line-height: 1.6;
+}
+
+.bestiary-tag {
+  display: inline;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-size: 0.92em;
+}
+
+.bestiary-tag.is-damage {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.bestiary-tag.is-hit {
+  color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+.bestiary-tag.is-dc {
+  color: var(--color-orange, var(--interactive-accent));
+  font-weight: 600;
+}
+
+.bestiary-tag.is-condition,
+.bestiary-tag.bestiary-tag-condition {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.bestiary-tag.bestiary-tag-spell,
+.bestiary-tag.bestiary-tag-creature,
+.bestiary-tag.bestiary-tag-item {
+  font-style: italic;
+}
+
+.bestiary-tag.is-atk {
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+
+.bestiary-tag.is-recharge {
+  color: var(--text-muted);
+  font-size: 0.88em;
+}

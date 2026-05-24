@@ -1,0 +1,11 @@
+{
+  "id": "dnd-bestiary-creator",
+  "name": "D&D Bestiary Creator",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Create and edit homebrew D&D 5.5e monsters in 5etools-compatible JSON format.",
+  "author": "Thomas Trotscher",
+  "authorUrl": "",
+  "fundingUrl": "",
+  "isDesktopOnly": true
+}
